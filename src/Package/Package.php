@@ -1,13 +1,13 @@
 <?php
 
 declare(strict_types=1);
-abstract class Package
+class Package
 {
     public function __construct(
         private string $idPackage,
         private Merchandise $merchandise,
         private bool $isFragile,
-        private PackageStatus $packageStatus
+        private PackageStatus $packageStatus,
     ) {}
 
     /**

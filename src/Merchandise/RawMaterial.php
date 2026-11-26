@@ -33,9 +33,9 @@ class RawMaterial extends Merchandise
      *
      * @return string La validité du certificat
      */
-    public function getTechnicalDataSheet(string $reference, float $weightKg, float $volumeM3, float $declaredValue): string
+    public function getTechnicalDataSheet(): string
     {
         $certificat = $this->verifySealingCertificate() ? 'oui' : 'non';
-        return "La marchandise ayant pour référence : {$reference} a un un certificat valide : {$certificat}.";
+        return "La marchandise ayant pour référence : {$this->reference} a un un certificat valide : {$certificat}.";
     }
 }
