@@ -13,9 +13,9 @@ abstract class Merchandise
      * Permet de récupérer la fiche technique d'une marchandise.
      *
      * @param string $reference La référence de la marchandise
-     * @param float  $weightKg Le poids de la marchandise en KG
-     * @param float  $volumeM3 Le volume de la marchandise en m3
-     * @param float  $declaredValue La valeur déclarée de la marchandise
+     * @param float $weightKg Le poids de la marchandise en KG
+     * @param float $volumeM3 Le volume de la marchandise en m3
+     * @param float $declaredValue La valeur déclarée de la marchandise
      * @return string La fiche technique
      */
     public function getTechnicalDataSheet(string $reference, float $weightKg, float $volumeM3, float $declaredValue): string
