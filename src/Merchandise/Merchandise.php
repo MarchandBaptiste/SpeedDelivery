@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 abstract class Merchandise
 {
@@ -21,5 +22,10 @@ abstract class Merchandise
     public function getTechnicalDataSheet(string $reference, float $weightKg, float $volumeM3, float $declaredValue): string
     {
         return "La marchandise ayant pour référence : {$reference} a un poids de {$weightKg} kg et un volume de {$volumeM3} m³. Sa valeur déclarée est de {$declaredValue} €.";
+    }
+
+    public function getWeight(): float
+    {
+        return $this->weightKg;
     }
 }
