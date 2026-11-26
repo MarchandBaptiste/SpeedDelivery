@@ -5,8 +5,8 @@ declare(strict_types=1);
 class RawMaterial extends Merchandise
 {
     public function __construct(
-        protected BulkType $bulkType,
-        protected string $conformityCertificate,
+        private BulkType $bulkType,
+        private string $conformityCertificate,
     ) {}
 
     /**
