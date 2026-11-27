@@ -21,6 +21,16 @@ class Package
     }
 
     /**
+     * Permet de récupérer l'identifiant d'un colis
+     *
+     * @return string L'identifiant du colis
+     */
+    public function getIdPackage(): string
+    {
+        return $this->idPackage;
+    }
+
+    /**
      * Permet de marquer un colis comme livré
      * 
      */
