@@ -8,4 +8,25 @@ class DeliveryPerson
         private string $name,
         private array $authorizations = [],
     ) {}
+
+    /**
+     * Permet de récupérer le nom du livreur
+     *
+     * @return string Le nom du livreur
+     */
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * Permet de vérifier si le livreur possède une habilitation
+     *
+     * @param Authorization $authorization Habilitation a vérifier
+     * @return bool Vrai si le livreur possède l'habilitation
+     */
+    public function hasAuthorization(Authorization $authorization): bool
+    {
+        return in_array($authorization, $this->authorizations, true);
+    }
 }

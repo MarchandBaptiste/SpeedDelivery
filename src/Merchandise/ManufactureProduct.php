@@ -5,10 +5,17 @@ declare(strict_types=1);
 class ManufactureProduct extends Merchandise
 {
     public function __construct(
+        string $reference,
+        float $weightKg,
+        float $volumeM3,
+        float $declaredValue,
         private string $barcode,
         private bool $requiresCustomsDuties,
-        private float $vatRate
-    ) {}
+        private float $vatRate,
+    ) {
+        // sert à initialiser la partie héritée de l'objet
+        parent::__construct($reference, $weightKg, $volumeM3, $declaredValue);
+    }
 
     /**
      * Permet de calculer le montant de la taxe

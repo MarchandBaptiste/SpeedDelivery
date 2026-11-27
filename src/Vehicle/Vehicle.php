@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 abstract class Vehicle
 {
     public function __construct(
@@ -9,6 +11,13 @@ abstract class Vehicle
         protected DeliveryPerson $assignedDeliveryPerson,
         protected array $cargo = [],
     ) {}
+
+    /**
+     * Permet de récupérer l'habilitation pour ce véhicule
+     *
+     * @return Authorization L'habilitation
+     */
+    abstract public function getRequiredAuthorization(): Authorization;
 
     /**
      * Permet d'assigner un livreur a un véhicule
@@ -22,7 +31,7 @@ abstract class Vehicle
         $required = $this->getRequiredAuthorization();
         if (!$deliveryPerson->hasAuthorization($required)) {
             throw new MissingAuthorizationException(
-                "Le livreur {$deliveryPerson->name} n'a pas l'habilitation {$required->value}."
+                "Le livreur {$deliveryPerson->getName()} n'a pas l'habilitation {$required->name}."
             );
         }
         $this->assignedDeliveryPerson = $deliveryPerson;
@@ -38,12 +47,12 @@ abstract class Vehicle
     public function loadPackage(Package $package): void
     {
         $totalWeight = 0.0;
-        foreach ($this->cargo as $packageCharged){
-            $totalWeight += $packageCharged->getTotalWeight($this);;
+        foreach ($this->cargo as $packageCharged) {
+            $totalWeight += $packageCharged->getTotalWeight();
         }
         if ($this->maxLoadKg < ($totalWeight + $package->getTotalWeight())) {
             throw new VehicleOverloadException(
-                "Le colis : {$package->reference} est trop lourd pour ce véhicule."
+                "Le colis : {$package->getIdPackage()} est trop lourd pour ce véhicule."
             );
         }
         array_push($this->cargo, $package);
@@ -66,7 +75,7 @@ abstract class Vehicle
         }
         $this->energyLevel -= $needEnergy;
         foreach ($this->cargo as $package) {
-            $package->markAsDelivred();
+            $package->markAsDelivered();
         }
         $this->cargo = [];
     }

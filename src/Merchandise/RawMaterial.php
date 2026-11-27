@@ -5,9 +5,16 @@ declare(strict_types=1);
 class RawMaterial extends Merchandise
 {
     public function __construct(
+        string $reference,
+        float $weightKg,
+        float $volumeM3,
+        float $declaredValue,
         private BulkType $bulkType,
         private string $conformityCertificate,
-    ) {}
+    ) {
+        // sert à initialiser la partie héritée de l'objet
+        parent::__construct($reference, $weightKg, $volumeM3, $declaredValue);
+    }
 
     /**
      * Permet de vérifier l'étanchéité du certificat
@@ -27,7 +34,7 @@ class RawMaterial extends Merchandise
             BulkType::Gaz => str_starts_with($certificate, 'SEAL-GAZ-')
         };
     }
-    
+
     /**
      * Permet de récupérer la validité du certificat d'une marchandise
      *

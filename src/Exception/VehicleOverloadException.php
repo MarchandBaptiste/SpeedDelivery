@@ -2,4 +2,4 @@
 
 declare(strict_types=1);
 
-class SurchargeVehiculeException extends LogisticsException {}
+class VehicleOverloadException extends LogisticsException {}
