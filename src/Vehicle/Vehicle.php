@@ -7,7 +7,7 @@ abstract class Vehicle
         protected float $maxLoadKg,
         protected float $energyLevel,
         protected DeliveryPerson $assignedDeliveryPerson,
-        protected array $packages = [],
+        protected array $cargo = [],
     ) {}
 
     /**
@@ -15,17 +15,59 @@ abstract class Vehicle
      *
      * @param DeliveryPerson $deliveryPerson
      * @return void
-     * @throws HabilitationManquanteException Si le livreur n'est pas qualifié
+     * @throws MissingAuthorizationException Si le livreur n'est pas qualifié
      */
     public function assignDeliveryPerson(DeliveryPerson $deliveryPerson): void
     {
-        // On vérifie si le livreur a l'habilitation requise pour ce véhicule
-        if (!$deliveryPerson->isQualifiedFor($this)) {
-            throw new HabilitationManquanteException(
-                "Le livreur {$deliveryPerson->getName()} n'est pas qualifié pour ce type de véhicule."
+        $required = $this->getRequiredAuthorization();
+        if (!$deliveryPerson->hasAuthorization($required)) {
+            throw new MissingAuthorizationException(
+                "Le livreur {$deliveryPerson->name} n'a pas l'habilitation {$required->value}."
             );
         }
-
         $this->assignedDeliveryPerson = $deliveryPerson;
+    }
+
+    /**
+     * Permet d'assigner un colis a un véhicule
+     *
+     * @param Package $package Colis à charger
+     * @return void
+     * @throws VehicleOverloadException Si le colis est trop lourd
+     */
+    public function loadPackage(Package $package): void
+    {
+        $totalWeight = 0.0;
+        foreach ($this->cargo as $packageCharged){
+            $totalWeight += $packageCharged->getTotalWeight($this);;
+        }
+        if ($this->maxLoadKg < ($totalWeight + $package->getTotalWeight())) {
+            throw new VehicleOverloadException(
+                "Le colis : {$package->reference} est trop lourd pour ce véhicule."
+            );
+        }
+        array_push($this->cargo, $package);
+    }
+
+    /**
+     * Permet d'assigner une livraison a un véhicule
+     *
+     * @param float $distanceKm Distance de livraison
+     * @return void
+     * @throws InsufficientEnergyException Si le véhicule n'a pas suffisament d'énergie
+     */
+    public function makeTrip(float $distanceKm): void
+    {
+        $needEnergy = 0.5 * $distanceKm;
+        if ($this->energyLevel < $needEnergy) {
+            throw new InsufficientEnergyException(
+                "Le véhicule : {$this->registration} manque d'énergie pour effectuer la livraison."
+            );
+        }
+        $this->energyLevel -= $needEnergy;
+        foreach ($this->cargo as $package) {
+            $package->markAsDelivred();
+        }
+        $this->cargo = [];
     }
 }
