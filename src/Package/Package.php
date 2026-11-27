@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+class Package
+{
+    public function __construct(
+        private string $idPackage,
+        private Merchandise $merchandise,
+        private bool $isFragile,
+        private PackageStatus $packageStatus,
+    ) {}
+
+    /**
+     * Permet de récupérer le poid total d'un colis
+     *
+     * @return float Le poid total
+     */
+    public function getTotalWeight(): float
+    {
+        return $this->merchandise->getWeight();
+    }
+
+    /**
+     * Permet de marquer un colis comme livré
+     * 
+     */
+    public function getMerchandise(): Merchandise
+    {
+        return $this->merchandise;
+    }
+
+    public function markAsDelivered(): void
+    {
+        $this->packageStatus = PackageStatus::Livre;
+    }
+}
