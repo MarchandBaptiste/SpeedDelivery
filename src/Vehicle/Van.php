@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 class Van extends Vehicle implements Thermal
 {
     public function __construct(
