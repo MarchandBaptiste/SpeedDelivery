@@ -1,5 +1,5 @@
 <?php
-class Van extends Vehicle
+class Van extends Vehicle implements Thermal
 {
     public function __construct(
         private float $storageVolume,
