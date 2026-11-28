@@ -11,7 +11,7 @@ class CargoBike extends Vehicle implements Rechargeable
     ) {
         parent::__construct(
             $registration,
-            $maxLoadKg = 150.0,
+            150.0,
             $energyLevel,
             $assignedDeliveryPerson,
         );
