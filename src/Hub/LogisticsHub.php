@@ -1,10 +1,10 @@
 <?php
 
 declare(strict_types=1);
-class LogisticsHub
+final class LogisticsHub
 {
     private static ?self $instance = null; // L'attribut qui stockera l'instance unique
-    function __construct(
+    private function __construct(
         private array $fleet = [],
         private array $receptionDock = [],
         private bool $strongWindWeather,
@@ -19,8 +19,33 @@ class LogisticsHub
         if (self::$instance === null) {
             self::$instance = new self();
         }
-
         return self::$instance;
+    }
+    
+    private function __clone(): void {}
+
+    /**
+     * Permet d'ajouter un véhicule a la flote
+     */
+    public function addVehicle(Vehicle $vehicle): void
+    {
+        $this->fleet[] = $vehicle;
+    }
+
+    /**
+     * Permet d'ajouter un colis au quai
+     */
+    public function addPackageToDock(Package $package): void
+    {
+        $this->receptionDock[] = $package;
+    }
+
+    /**
+     * Permet de dire si y'a du vend ou non
+     */
+    public function setStrongWindWeather(bool $strongWind): void
+    {
+        $this->strongWindWeather = $strongWind;
     }
 
     /**
