@@ -7,7 +7,7 @@ final class LogisticsHub
     private function __construct(
         private array $fleet = [],
         private array $receptionDock = [],
-        private bool $strongWindWeather,
+        private bool $strongWindWeather = false,
         private array $observes = [],
     ) {}
 
@@ -21,7 +21,7 @@ final class LogisticsHub
         }
         return self::$instance;
     }
-    
+
     private function __clone(): void {}
 
     /**
