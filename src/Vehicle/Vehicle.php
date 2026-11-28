@@ -15,9 +15,9 @@ abstract class Vehicle
     /**
      * Permet de récupérer l'habilitation pour ce véhicule
      *
-     * @return Authorization L'habilitation
+     * @return Authorization L'habilitation ou null pour CargoBike
      */
-    abstract public function getRequiredAuthorization(): Authorization;
+    abstract public function getRequiredAuthorization(): ?Authorization;
 
     /**
      * Permet d'assigner un livreur a un véhicule
@@ -29,7 +29,7 @@ abstract class Vehicle
     public function assignDeliveryPerson(DeliveryPerson $deliveryPerson): void
     {
         $required = $this->getRequiredAuthorization();
-        if (!$deliveryPerson->hasAuthorization($required)) {
+        if ($required !== null && !$deliveryPerson->hasAuthorization($required)) {
             throw new MissingAuthorizationException(
                 "Le livreur {$deliveryPerson->getName()} n'a pas l'habilitation {$required->name}."
             );
