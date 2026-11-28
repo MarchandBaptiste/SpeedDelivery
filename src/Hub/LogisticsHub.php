@@ -26,18 +26,20 @@ class LogisticsHub
     /**
      * Permet de controler la list de reception
      */
-    public function controlReceptionDock(): string
+    public function controlReceptionDock(): array
     {
+        $rapports = [];
         foreach ($this->receptionDock as $package) {
             $merchandise = $package->getMerchandise();
             if ($merchandise instanceof RawMaterial) {
                 $certificat = $merchandise->verifySealingCertificate() ? 'oui' : 'non';
-                return "La matière première possède un cetificat : {$certificat}";
+                $rapports[] = "Colis {$package->getIdPackage()} : certificat valide : {$certificat}";
             } elseif ($merchandise instanceof ManufactureProduct) {
-                return "La marchandise ayant pour code bare : {$merchandise->getBarcode()}, a pour montant de taxe : {$merchandise->calculateTaxAmount()} ";
+                $rapports[] = "Colis {$package->getIdPackage()} : code-barres {$merchandise->getBarcode()}, taxe {$merchandise->calculateTaxAmount()} €";
             } else {
-                error_log("La marchandise est d'un type inconue");
+                $rapports[] = "Colis {$package->getIdPackage()} : type inconnu";
             }
         }
+        return $rapports;
     }
 }
