@@ -31,7 +31,7 @@ class Package
     }
 
     /**
-     * Permet de marquer un colis comme livré
+     * Permet de récupérer une marchandise
      * 
      */
     public function getMerchandise(): Merchandise
@@ -39,8 +39,20 @@ class Package
         return $this->merchandise;
     }
 
+    /**
+     * Permet de marquer un colis comme livré
+     * 
+     */
     public function markAsDelivered(): void
     {
         $this->packageStatus = PackageStatus::Livre;
+    }
+
+    /**
+     * Permet de récupérer si un colis est fragile
+     */
+    public function isFragile(): bool
+    {
+        return $this->isFragile;
     }
 }
