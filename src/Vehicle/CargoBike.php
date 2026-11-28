@@ -17,6 +17,11 @@ class CargoBike extends Vehicle implements Rechargeable
         );
     }
 
+    public function getRequiredAuthorization(): ?Authorization
+    {
+        return null;
+    }
+
     /**
      * Permet de faire le plien du vélo
      * 
