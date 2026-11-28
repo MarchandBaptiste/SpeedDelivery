@@ -7,7 +7,7 @@ class Van extends Vehicle implements Thermal
         string $registration,
         float $maxLoadKg,
         float $energyLevel,
-        DeliveryPerson $assignedDeliveryPerson,
+        ?DeliveryPerson $assignedDeliveryPerson,
         private float $storageVolume,
     ) {
         parent::__construct(

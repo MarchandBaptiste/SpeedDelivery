@@ -8,7 +8,7 @@ abstract class Vehicle
         protected string $registration,
         protected float $maxLoadKg,
         protected float $energyLevel,
-        protected ?DeliveryPerson $assignedDeliveryPerson = null,
+        protected ?DeliveryPerson $assignedDeliveryPerson,
         protected array $cargo = [],
     ) {}
 
