@@ -7,11 +7,11 @@ class CargoBike extends Vehicle implements Rechargeable
         string $registration,
         float $maxLoadKg,
         float $energyLevel,
-        DeliveryPerson $assignedDeliveryPerson,
+        ?DeliveryPerson $assignedDeliveryPerson,
     ) {
         parent::__construct(
             $registration,
-            150.0,
+            $maxLoadKg,
             $energyLevel,
             $assignedDeliveryPerson,
         );
