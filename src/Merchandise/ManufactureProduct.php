@@ -24,7 +24,8 @@ class ManufactureProduct extends Merchandise
      */
     public function calculateTaxAmount(): float
     {
-        return $this->declaredValue * (1 + $this->vatRate / 100);
+        $total = $this->declaredValue * (1 + $this->vatRate / 100); 
+        return $total - $this->declaredValue;
     }
 
     /**
@@ -36,5 +37,10 @@ class ManufactureProduct extends Merchandise
     {
         $requiresCustomsDuties = $this->requiresCustomsDuties ? 'Oui' : 'Non';
         return "La marchandise ayant pour référence : {$this->reference} ayant pour codeBarre : {$this->barcode} a besoin de droit de douane : {$requiresCustomsDuties} et a pour montant de taxe : {$this->calculateTaxAmount()}.";
+    }
+
+    public function getBarcode(): string
+    {
+        return $this->barcode;
     }
 }
