@@ -7,7 +7,7 @@ class DroneDelivery extends Vehicle implements Rechargeable
         string $registration,
         float $maxLoadKg,
         float $energyLevel,
-        DeliveryPerson $assignedDeliveryPerson,
+        ?DeliveryPerson $assignedDeliveryPerson,
         private bool $strongWind,
     ) {
         parent::__construct(
