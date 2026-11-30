@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+namespace SpeedDelivery\Vehicle;
+
+use SpeedDelivery\DeliveryPerson\DeliveryPerson;
+use SpeedDelivery\Enum\Authorization;
+use SpeedDelivery\Exception\InsufficientEnergyException;
+use SpeedDelivery\Exception\MissingAuthorizationException;
+use SpeedDelivery\Exception\VehicleOverloadException;
+use SpeedDelivery\Package\Package;
+
 abstract class Vehicle
 {
     public function __construct(

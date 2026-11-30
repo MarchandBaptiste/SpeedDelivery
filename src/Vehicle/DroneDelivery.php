@@ -1,6 +1,15 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Vehicle;
+
+use SpeedDelivery\DeliveryPerson\DeliveryPerson;
+use SpeedDelivery\Enum\Authorization;
+use SpeedDelivery\Exception\InsufficientEnergyException;
+use SpeedDelivery\Exception\LogisticsException;
+use SpeedDelivery\Package\Package;
+
 class DroneDelivery extends Vehicle implements Rechargeable
 {
     public function __construct(

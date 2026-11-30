@@ -1,4 +1,12 @@
 <?php
+
+declare(strict_types=1);
+
+namespace SpeedDelivery\Factory;
+
+use SpeedDelivery\Vehicle\CargoBike;
+use SpeedDelivery\Vehicle\Vehicle;
+
 class CargoBikeFactory extends VehicleFactory
 {
     private const MAX_LOAD_KG = 150.0;

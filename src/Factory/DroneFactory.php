@@ -1,4 +1,12 @@
 <?php
+
+declare(strict_types=1);
+
+namespace SpeedDelivery\Factory;
+
+use SpeedDelivery\Vehicle\DroneDelivery;
+use SpeedDelivery\Vehicle\Vehicle;
+
 class DroneFactory extends VehicleFactory
 {
     private const MAX_LOAD_KG = 50.0;

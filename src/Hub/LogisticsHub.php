@@ -1,6 +1,14 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Hub;
+
+use SpeedDelivery\Merchandise\ManufactureProduct;
+use SpeedDelivery\Merchandise\RawMaterial;
+use SpeedDelivery\Package\Package;
+use SpeedDelivery\Vehicle\Vehicle;
+
 final class LogisticsHub
 {
     private static ?self $instance = null; // L'attribut qui stockera l'instance unique
