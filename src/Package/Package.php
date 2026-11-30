@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Package;
+
+use SpeedDelivery\Enum\PackageStatus;
+use SpeedDelivery\Merchandise\Merchandise;
+
 class Package
 {
     public function __construct(

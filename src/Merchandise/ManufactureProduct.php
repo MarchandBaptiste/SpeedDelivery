@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace SpeedDelivery\Merchandise;
+
 class ManufactureProduct extends Merchandise
 {
     public function __construct(
@@ -24,7 +26,7 @@ class ManufactureProduct extends Merchandise
      */
     public function calculateTaxAmount(): float
     {
-        $total = $this->declaredValue * (1 + $this->vatRate / 100); 
+        $total = $this->declaredValue * (1 + $this->vatRate / 100);
         return $total - $this->declaredValue;
     }
 

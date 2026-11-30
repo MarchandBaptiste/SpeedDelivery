@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Factory;
+
+use SpeedDelivery\Vehicle\Van;
+use SpeedDelivery\Vehicle\Vehicle;
+
 class VanFactory extends VehicleFactory
 {
     private const MAX_LOAD_KG = 1000.0;

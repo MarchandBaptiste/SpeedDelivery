@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Factory;
+
+use SpeedDelivery\Hub\LogisticsHub;
+use SpeedDelivery\Vehicle\Vehicle;
+
 abstract class VehicleFactory
 {
     /**

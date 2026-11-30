@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace SpeedDelivery\Merchandise;
+
+use SpeedDelivery\Enum\BulkType;
+
 class RawMaterial extends Merchandise
 {
     public function __construct(

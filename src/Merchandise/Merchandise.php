@@ -1,6 +1,9 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Merchandise;
+
 abstract class Merchandise
 {
     public function __construct(

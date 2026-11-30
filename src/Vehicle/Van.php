@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Vehicle;
+
+use SpeedDelivery\DeliveryPerson\DeliveryPerson;
+use SpeedDelivery\Enum\Authorization;
+
 class Van extends Vehicle implements Thermal
 {
     public function __construct(

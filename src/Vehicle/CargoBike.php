@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+namespace SpeedDelivery\Vehicle;
+
+use SpeedDelivery\DeliveryPerson\DeliveryPerson;
+use SpeedDelivery\Enum\Authorization;
+
 class CargoBike extends Vehicle implements Rechargeable
 {
     public function __construct(
