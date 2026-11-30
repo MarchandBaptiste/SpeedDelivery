@@ -53,3 +53,19 @@ speed-delivery/
 ![UML](/UML/UML.png)
 
 ## Changer UML a la fin car des changement de type de retour sont fait au fure et a mesure du dev
+
+## Démarrage rapide
+
+### Prérequis
+* PHP >= 8.1
+* Composer
+
+### Installation
+
+1. Cloner le dépôt :
+   ```bash
+   git clone https://github.com/MarchandBaptiste/Library.git
+   cd SpeedDelivery
+   composer install
+   php index.php
+   ```
