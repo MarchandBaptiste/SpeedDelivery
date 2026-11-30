@@ -6,5 +6,5 @@ namespace SpeedDelivery\Observe;
 
 interface Observe
 {
-    public function update(): void;
+    public function update(MaintenanceAlert $alert): void;
 }
