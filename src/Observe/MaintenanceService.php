@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SpeedDelivery\Observe;
 
-abstract class MaintenanceService implements Observe
+final class MaintenanceService implements Observe
 {
     public function __construct(
-        private array $receivedAlerts,
+        private array $receivedAlerts = [],
     ) {}
 
     /**

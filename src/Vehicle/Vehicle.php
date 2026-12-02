@@ -88,4 +88,13 @@ abstract class Vehicle
         }
         $this->cargo = [];
     }
+
+    public function getEnergyLevel(): float
+    {
+        return $this->energyLevel;
+    }
+    public function getRegistration(): string
+    {
+        return $this->registration;
+    }
 }

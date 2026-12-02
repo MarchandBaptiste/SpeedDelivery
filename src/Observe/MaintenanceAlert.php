@@ -7,7 +7,7 @@ namespace SpeedDelivery\Observe;
 use SpeedDelivery\Vehicle\Vehicle;
 use SpeedDelivery\Enum\AlertType;
 
-abstract class MaintenanceAlert
+final class MaintenanceAlert
 {
     public function __construct(
         private Vehicle $vehicle,
