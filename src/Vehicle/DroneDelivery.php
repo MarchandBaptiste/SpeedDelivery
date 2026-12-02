@@ -86,4 +86,12 @@ class DroneDelivery extends Vehicle implements Rechargeable
         // continue de vérifier la surcharge de poid
         parent::loadPackage($package);
     }
+
+    /**
+     * Permet de dire si y'a du vend ou non
+     */
+    public function setStrongWind(bool $strongWind): void
+    {
+        $this->strongWind = $strongWind;
+    }
 }

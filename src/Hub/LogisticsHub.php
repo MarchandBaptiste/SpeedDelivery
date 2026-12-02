@@ -9,6 +9,7 @@ use SpeedDelivery\Merchandise\ManufactureProduct;
 use SpeedDelivery\Merchandise\RawMaterial;
 use SpeedDelivery\Package\Package;
 use SpeedDelivery\Vehicle\Vehicle;
+use SpeedDelivery\Vehicle\DroneDelivery;
 use SpeedDelivery\Observe\Observe;
 use SpeedDelivery\Observe\MaintenanceAlert;
 use SpeedDelivery\Enum\AlertType;
@@ -58,6 +59,11 @@ final class LogisticsHub
     public function setStrongWindWeather(bool $strongWind): void
     {
         $this->strongWindWeather = $strongWind;
+        foreach ($this->fleet as $vehicle) {
+            if ($vehicle instanceof DroneDelivery) {
+                $vehicle->setStrongWind($strongWind);
+            }
+        }
     }
 
     /**
