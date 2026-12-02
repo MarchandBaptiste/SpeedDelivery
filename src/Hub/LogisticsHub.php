@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace SpeedDelivery\Hub;
 
+use SpeedDelivery\Exception\LogisticsException;
 use SpeedDelivery\Merchandise\ManufactureProduct;
 use SpeedDelivery\Merchandise\RawMaterial;
 use SpeedDelivery\Package\Package;
 use SpeedDelivery\Vehicle\Vehicle;
+use SpeedDelivery\Vehicle\DroneDelivery;
+use SpeedDelivery\Observe\Observe;
+use SpeedDelivery\Observe\MaintenanceAlert;
+use SpeedDelivery\Enum\AlertType;
 
 final class LogisticsHub
 {
@@ -54,6 +59,11 @@ final class LogisticsHub
     public function setStrongWindWeather(bool $strongWind): void
     {
         $this->strongWindWeather = $strongWind;
+        foreach ($this->fleet as $vehicle) {
+            if ($vehicle instanceof DroneDelivery) {
+                $vehicle->setStrongWind($strongWind);
+            }
+        }
     }
 
     /**
@@ -74,5 +84,63 @@ final class LogisticsHub
             }
         }
         return $rapports;
+    }
+
+    /**
+     * Permet d'ajouter un véhicule a la liste
+     */
+    public function attach(Observe $observe): void
+    {
+        $this->observes[] = $observe;
+    }
+
+    /**
+     * Permet de supprimer un véhicule de la liste
+     */
+    public function detach(Observe $observe): void
+    {
+        foreach ($this->observes as $key => $item) {
+            if ($item === $observe) {
+                unset($this->observes[$key]);
+            }
+        }
+    }
+
+    /**
+     * Permet de cree les notifications
+     */
+    private function notifyObserve(MaintenanceAlert $alert): void
+    {
+        foreach ($this->observes as $observe) {
+            $observe->update($alert);
+        }
+    }
+
+    /**
+     * Permet de vérifier le niveau d'energie et de lever l'exception LOW_ENERGY
+     */
+    public function checkEnergy(): void
+    {
+        foreach ($this->fleet as $vehicle) {
+            if ($vehicle->getEnergyLevel() < 15.0) {
+                $this->notifyObserve(new MaintenanceAlert(
+                    $vehicle,
+                    AlertType::LOW_ENERGY,
+                    "Énergie basse : {$vehicle->getEnergyLevel()} %",
+                ));
+            }
+        }
+    }
+
+    /**
+     * Permet de lever l'exception CRITICAL_EXCEPTION
+     */
+    public function reportCriticalException(Vehicle $vehicle, LogisticsException $exception): void
+    {
+        $this->notifyObserve(new MaintenanceAlert(
+            $vehicle,
+            AlertType::CRITICAL_EXCEPTION,
+            $exception->getMessage(),
+        ));
     }
 }
