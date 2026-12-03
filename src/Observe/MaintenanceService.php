@@ -28,12 +28,13 @@ final class MaintenanceService implements Observe
     public function report(): void
     {
         if ($this->receivedAlerts === []) {
-            var_dump("Aucun véhicule à réviser.");
+            echo ("Aucun véhicule à réviser.");
+            return;
         }
-        var_dump("Véhicules à réviser :");
+        echo ("Véhicules à réviser :");
         foreach ($this->receivedAlerts as $alert) {
             $vehicle = $alert->getVehicle();
-            var_dump("Le véhicule : {$vehicle->getRegistration()} a une alert du type : {$alert->getType()->type}, {$alert->getMessage()}");
+            echo (" {$vehicle->getRegistration()} alert du type : {$alert->getType()->name}, {$alert->getMessage()}\n");
         }
     }
 }

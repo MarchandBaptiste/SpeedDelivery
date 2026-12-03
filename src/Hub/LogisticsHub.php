@@ -16,7 +16,7 @@ use SpeedDelivery\Enum\AlertType;
 
 final class LogisticsHub
 {
-    private static ?self $instance = null; // L'attribut qui stockera l'instance unique
+    private static ?self $instance = null; // attribut qui stockera l'instance unique
     private function __construct(
         private array $fleet = [],
         private array $receptionDock = [],
@@ -126,7 +126,7 @@ final class LogisticsHub
                 $this->notifyObserve(new MaintenanceAlert(
                     $vehicle,
                     AlertType::LOW_ENERGY,
-                    "Énergie basse : {$vehicle->getEnergyLevel()} %",
+                    "énergie basse : {$vehicle->getEnergyLevel()} %",
                 ));
             }
         }

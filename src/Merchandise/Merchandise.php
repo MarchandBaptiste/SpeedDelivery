@@ -18,10 +18,7 @@ abstract class Merchandise
      *
      * @return string La fiche technique
      */
-    public function getTechnicalDataSheet(): string
-    {
-        return "La marchandise ayant pour référence : {$this->reference} a un poids de {$this->weightKg} kg et un volume de {$this->volumeM3} m³. Sa valeur déclarée est de {$this->declaredValue} €.";
-    }
+    abstract public function getTechnicalDataSheet(): string;
 
     public function getWeight(): float
     {
