@@ -33,7 +33,7 @@ final class MaintenanceService implements Observe
         echo ("Véhicules à réviser :");
         foreach ($this->receivedAlerts as $alert) {
             $vehicle = $alert->getVehicle();
-            echo ("Le véhicule : {$vehicle->getRegistration()} a une alert du type : {$alert->getType()->name}, {$alert->getMessage()}");
+            echo ("Le véhicule : {$vehicle->getRegistration()} a une alert du type : {$alert->getType()->name}, {$alert->getMessage()}\n");
         }
     }
 }

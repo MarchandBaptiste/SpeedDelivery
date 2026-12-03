@@ -76,11 +76,11 @@ final class LogisticsHub
             $merchandise = $package->getMerchandise();
             if ($merchandise instanceof RawMaterial) {
                 $certificat = $merchandise->verifySealingCertificate() ? 'oui' : 'non';
-                $rapports[] = "Colis {$package->getIdPackage()} : certificat valide : {$certificat}";
+                $rapports[] = "Colis {$package->getIdPackage()} : certificat valide : {$certificat}`\n";
             } elseif ($merchandise instanceof ManufactureProduct) {
-                $rapports[] = "Colis {$package->getIdPackage()} : code-barres {$merchandise->getBarcode()}, taxe {$merchandise->calculateTaxAmount()} €";
+                $rapports[] = "Colis {$package->getIdPackage()} : code-barres {$merchandise->getBarcode()}, taxe {$merchandise->calculateTaxAmount()} €\n";
             } else {
-                $rapports[] = "Colis {$package->getIdPackage()} : type inconnu";
+                $rapports[] = "Colis {$package->getIdPackage()} : type inconnu\n";
             }
         }
         return $rapports;

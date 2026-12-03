@@ -15,7 +15,6 @@ use SpeedDelivery\Merchandise\ManufactureProduct;
 use SpeedDelivery\Merchandise\RawMaterial;
 use SpeedDelivery\Observe\MaintenanceService;
 use SpeedDelivery\Package\Package;
-use SpeedDelivery\Vehicle\DroneDelivery;
 
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 $autoload = DOCUMENT_ROOT . './vendor/autoload.php';
@@ -32,7 +31,6 @@ $fleet = [];
 foreach ($factories as $registration => $factory) {
     $fleet[$registration] = $factory->commissionVehicle($registration);
 }
-
 
 $driver_L_001 = new DeliveryPerson('L-001', 'Beryl', [Authorization::Permis_B]);
 $driver_L_002 = new DeliveryPerson('L-002', 'Corentin');
@@ -83,11 +81,13 @@ try {
     $fleet['DRONE-001']->assignDeliveryPerson($driver_L_002);
     $fleet['DRONE-001']->loadPackage($package_002);
     $fleet['DRONE-001']->makeTrip(30.0);
-    
+    $fleet['CBIKE-001']->assignDeliveryPerson($driver_L_003);
+    $fleet['CBIKE-001']->loadPackage($package_003);
+    $fleet['CBIKE-001']->makeTrip(10.0);
 
-    echo "Tournée effectuée avec succès.{$package_001->getIdPackage()} livré.";
+    echo "Tournée effectuée avec succès.{$package_001->getIdPackage()} livré.\n";
 } catch (LogisticsException $e) {
-    echo "Tournée impossible : {$e->getMessage()}";
+    echo "Tournée impossible : {$e->getMessage()}\n";
 }
 
 $hub = LogisticsHub::getInstance();
@@ -96,10 +96,9 @@ $hub->attach($maintenance);
 
 $van_001 = (new VanFactory())->commissionVehicle('VAN-001');
 
-
 try {
     $van_001->makeTrip(180.0);
-    echo "Livraison effectuée.";
+    echo "Livraison effectuée.\n";
 } catch (LogisticsException $e) {
     $hub->reportCriticalException($van_001, $e);
 }
