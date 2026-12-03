@@ -15,7 +15,6 @@ class ManufactureProduct extends Merchandise
         private bool $requiresCustomsDuties,
         private float $vatRate,
     ) {
-        // sert à initialiser la partie héritée de l'objet
         parent::__construct($reference, $weightKg, $volumeM3, $declaredValue);
     }
 

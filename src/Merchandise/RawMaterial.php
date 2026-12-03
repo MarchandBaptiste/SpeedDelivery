@@ -16,7 +16,6 @@ class RawMaterial extends Merchandise
         private BulkType $bulkType,
         private string $conformityCertificate,
     ) {
-        // sert à initialiser la partie héritée de l'objet
         parent::__construct($reference, $weightKg, $volumeM3, $declaredValue);
     }
 
