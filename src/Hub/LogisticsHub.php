@@ -76,11 +76,11 @@ final class LogisticsHub
             $merchandise = $package->getMerchandise();
             if ($merchandise instanceof RawMaterial) {
                 $certificat = $merchandise->verifySealingCertificate() ? 'oui' : 'non';
-                $rapports[] = "Colis {$package->getIdPackage()} : certificat valide : {$certificat}`\n";
+                $rapports[] = "Colis {$package->getIdPackage()} : certificat valide : {$certificat}";
             } elseif ($merchandise instanceof ManufactureProduct) {
-                $rapports[] = "Colis {$package->getIdPackage()} : code-barres {$merchandise->getBarcode()}, taxe {$merchandise->calculateTaxAmount()} €\n";
+                $rapports[] = "Colis {$package->getIdPackage()} : code-barres {$merchandise->getBarcode()}, taxe {$merchandise->calculateTaxAmount()} €";
             } else {
-                $rapports[] = "Colis {$package->getIdPackage()} : type inconnu\n";
+                $rapports[] = "Colis {$package->getIdPackage()} : type inconnu";
             }
         }
         return $rapports;
@@ -126,7 +126,7 @@ final class LogisticsHub
                 $this->notifyObserve(new MaintenanceAlert(
                     $vehicle,
                     AlertType::LOW_ENERGY,
-                    "Énergie basse : {$vehicle->getEnergyLevel()} %",
+                    "énergie basse : {$vehicle->getEnergyLevel()} %",
                 ));
             }
         }

@@ -29,11 +29,12 @@ final class MaintenanceService implements Observe
     {
         if ($this->receivedAlerts === []) {
             echo ("Aucun véhicule à réviser.");
+            return;
         }
         echo ("Véhicules à réviser :");
         foreach ($this->receivedAlerts as $alert) {
             $vehicle = $alert->getVehicle();
-            echo ("Le véhicule : {$vehicle->getRegistration()} a une alert du type : {$alert->getType()->name}, {$alert->getMessage()}\n");
+            echo (" {$vehicle->getRegistration()} alert du type : {$alert->getType()->name}, {$alert->getMessage()}\n");
         }
     }
 }

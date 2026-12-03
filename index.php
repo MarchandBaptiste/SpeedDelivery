@@ -21,20 +21,24 @@ $autoload = DOCUMENT_ROOT . './vendor/autoload.php';
 require $autoload;
 
 $hub = LogisticsHub::getInstance();
+$maintenance = new MaintenanceService();
+$hub->attach($maintenance);
+
 $factories = [
     'VAN-001' => new VanFactory(),
     'CBIKE-001' => new CargoBikeFactory(),
-    'DRONE-001' => new DroneFactory(),
+    'DRONE-001' => new DroneFactory()
 ];
 
 $fleet = [];
 foreach ($factories as $registration => $factory) {
     $fleet[$registration] = $factory->commissionVehicle($registration);
 }
+$hub->setStrongWindWeather(true);
 
 $driver_L_001 = new DeliveryPerson('L-001', 'Beryl', [Authorization::Permis_B]);
 $driver_L_002 = new DeliveryPerson('L-002', 'Corentin');
-$driver_L_003 = new DeliveryPerson('L_003', 'Raphaël', [Authorization::Licence_drone]);
+$driver_L_003 = new DeliveryPerson('L-003', 'Raphaël', [Authorization::Licence_drone]);
 
 $merchandise_001 = new ManufactureProduct(
     'PROD-001',
@@ -64,43 +68,51 @@ $merchandise_003 = new ManufactureProduct(
 );
 
 $package_001 = new Package('COLIS-001', $merchandise_001, false, PackageStatus::En_attente);
-$package_002 = new Package('COLIS-002', $merchandise_002, true, packageStatus::En_attente);
-$package_003 = new Package('COLIS-003', $merchandise_003, false, packageStatus::En_attente);
+$package_002 = new Package('COLIS-002', $merchandise_002, true, PackageStatus::En_attente);
+$package_003 = new Package('COLIS-003', $merchandise_003, false, PackageStatus::En_attente);
 
 $hub->addPackageToDock($package_001);
 $hub->addPackageToDock($package_002);
 $hub->addPackageToDock($package_003);
 
 foreach ($hub->controlReceptionDock() as $report) {
-    echo $report;
+    echo $report . "\n";
 }
-try {
-    $fleet['VAN-001']->assignDeliveryPerson($driver_L_001);
-    $fleet['VAN-001']->loadPackage($package_001);
-    $fleet['VAN-001']->makeTrip(40.0);
-    $fleet['DRONE-001']->assignDeliveryPerson($driver_L_002);
-    $fleet['DRONE-001']->loadPackage($package_002);
-    $fleet['DRONE-001']->makeTrip(30.0);
-    $fleet['CBIKE-001']->assignDeliveryPerson($driver_L_003);
-    $fleet['CBIKE-001']->loadPackage($package_003);
-    $fleet['CBIKE-001']->makeTrip(10.0);
+$tournees = [
+    [
+        'vehicleId' => 'VAN-001',
+        'driver' => $driver_L_001,
+        'package' => $package_001,
+        'distance' => 180.0,
+    ],
+    [
+        'vehicleId' => 'DRONE-001',
+        'driver' => $driver_L_003,
+        'package' => $package_002,
+        'distance' => 30.0,
+    ],
+    [
+        'vehicleId' => 'CBIKE-001',
+        'driver' => $driver_L_002,
+        'package' => $package_003,
+        'distance' => 10.0,
+    ]
+];
 
-    echo "Tournée effectuée avec succès.{$package_001->getIdPackage()} livré.\n";
-} catch (LogisticsException $e) {
-    echo "Tournée impossible : {$e->getMessage()}\n";
+foreach ($tournees as $tournee) {
+    $vehicle = $fleet[$tournee['vehicleId']];
+    $package = $tournee['package'];
+
+    try {
+        $vehicle->assignDeliveryPerson($tournee['driver']);
+        $vehicle->loadPackage($package);
+        $vehicle->makeTrip($tournee['distance']);
+        $hub->checkEnergy();
+        echo "Tournée effectuée avec succès : {$package->getIdPackage()} livré.\n";
+    } catch (LogisticsException $e) {
+        echo "Tournée impossible ({$tournee['vehicleId']}) : {$e->getMessage()}\n";
+        $hub->reportCriticalException($vehicle, $e);
+    }
 }
 
-$hub = LogisticsHub::getInstance();
-$maintenance = new MaintenanceService();
-$hub->attach($maintenance);
-
-$van_001 = (new VanFactory())->commissionVehicle('VAN-001');
-
-try {
-    $van_001->makeTrip(180.0);
-    echo "Livraison effectuée.\n";
-} catch (LogisticsException $e) {
-    $hub->reportCriticalException($van_001, $e);
-}
-$hub->checkEnergy();
 $maintenance->report();

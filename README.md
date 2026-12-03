@@ -1,64 +1,15 @@
-# Arboraissance cible
-```text
-speed-delivery/
-├── composer.json
-├── .gitignore
-├── README.md
-├── bin/
-│   └── main.php                  (ApplicationMain, version console)
-├── public/
-│   └── index.php                 (vide pour l'instant, futur point d'entrée web)
-├── src/
-│   ├── Enum/
-│   │   ├── TypeVrac.php
-│   │   ├── StatutColis.php
-│   │   ├── Habilitation.php
-│   │   └── TypeAlerte.php
-│   ├── Exception/
-│   │   ├── LogistiqueException.php
-│   │   ├── SurchargeVehiculeException.php
-│   │   ├── EnergieInsuffisanteException.php
-│   │   └── HabilitationManquanteException.php
-│   ├── Marchandise/
-│   │   ├── Marchandise.php       (abstraite)
-│   │   ├── MatierePremiere.php
-│   │   └── ProduitManufacture.php
-│   ├── Colis/
-│   │   └── Colis.php
-│   ├── Livreur/
-│   │   └── Livreur.php
-│   ├── Vehicule/
-│   │   ├── Vehicule.php          (abstraite)
-│   │   ├── Camionnette.php
-│   │   ├── VeloCargo.php
-│   │   ├── DroneLivraison.php
-│   │   ├── Rechargeable.php      (interface)
-│   │   └── Thermique.php         (interface)
-│   ├── Fabrique/
-│   │   ├── FabriqueVehicule.php  (abstraite)
-│   │   ├── FabriqueCamionnette.php
-│   │   ├── FabriqueVeloCargo.php
-│   │   └── FabriqueDrone.php
-│   ├── Hub/
-│   │   └── HubLogistique.php     (singleton)
-│   └── Observer/
-│       ├── Observateur.php       (interface)
-│       ├── AlerteMaintenance.php
-│       └── ServiceMaintenance.php
-└── tests/
-    └── (PHPUnit plus tard)
-```
+# Projet de Logistique & Traçabilité Avancée **Speed Delivery**
 
 # UML
-![UML](/UML/UML.png)
 
-## Changer UML a la fin car des changement de type de retour sont fait au fure et a mesure du dev
+![UML](/UML/UML.png)
 
 ## Démarrage rapide
 
 ### Prérequis
-* PHP >= 8.1
-* Composer
+
+- PHP >= 8.1
+- Composer
 
 ### Installation
 
@@ -69,3 +20,75 @@ speed-delivery/
    composer install
    php index.php
    ```
+
+# Arboraissance
+
+```text
+│   .gitignore
+│   composer.json
+│   index.php
+│   README.md
+│   [POO]SpeedDeliveryV2.pdf
+│
+├───src
+│   ├───DeliveryPerson
+│   │       DeliveryPerson.php
+│   │
+│   ├───Enum
+│   │       AlertType.php
+│   │       Authorization.php
+│   │       BulkType.php
+│   │       PackageStatus.php
+│   │
+│   ├───Exception
+│   │       InsufficientEnergyException.php
+│   │       LogisticsException.php
+│   │       MissingAuthorizationException.php
+│   │       VehicleOverloadException.php
+│   │
+│   ├───Factory
+│   │       CargoBikeFactory.php
+│   │       DroneFactory.php
+│   │       VanFactory.php
+│   │       VehicleFactory.php
+│   │
+│   ├───Hub
+│   │       LogisticsHub.php
+│   │
+│   ├───Merchandise
+│   │       ManufactureProduct.php
+│   │       Merchandise.php
+│   │       RawMaterial.php
+│   │
+│   ├───Observe
+│   │       MaintenanceAlert.php
+│   │       MaintenanceService.php
+│   │       Observe.php
+│   │
+│   ├───Package
+│   │       Package.php
+│   │
+│   └───Vehicle
+│           CargoBike.php
+│           DroneDelivery.php
+│           Rechargeable.php
+│           Thermal.php
+│           Van.php
+│           Vehicle.php
+│
+├───UML
+│       UML.png
+│       UML.xmi
+│
+└───vendor
+    │   autoload.php
+    │
+    └───composer
+            autoload_classmap.php
+            autoload_namespaces.php
+            autoload_psr4.php
+            autoload_real.php
+            autoload_static.php
+            ClassLoader.php
+            LICENSE
+```
